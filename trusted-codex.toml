@@ -1,0 +1,89 @@
+version = "2026-08-03.1"
+schema = 1
+project = "codex-trusted-execution-system"
+
+[canonical]
+rules = "AGENTS.md"
+migration_guide = "docs/CODEX_GLOBAL_RULES_MIGRATION_GUIDE.md"
+appendix = "docs/CODEX_GLOBAL_RULES_MIGRATION_GUIDE.md#appendix-a"
+appendix_source = "AGENTS.md"
+appendix_source_sha256 = "f054a767147ae25e2d4c26c25585c4e2ee979263a97547f9685c0e2a01b9fcd5"
+appendix_source_bytes = 27351
+appendix_version = "2026-08-03.1"
+appendix_generation = "mechanical"
+appendix_marker = "APPENDIX_A_GENERATED"
+
+[dispatch]
+classification = "orthogonal"
+work_types = ["read", "write", "validate", "operate"]
+risk_levels = ["R0", "R1", "R2"]
+complexities = ["simple", "complex"]
+requested_outcomes = ["answer", "plan", "implementation"]
+routes = ["direct", "delegated", "sol_takeover"]
+work_states = ["PENDING", "RUNNING", "SUCCEEDED", "FAILED", "NOT_EXECUTED", "UNKNOWN"]
+integration_package_required = true
+integration_package_field = "integration_package_id"
+capacity_formula = "min(runtime_headroom, policy_ceiling - active_packages, eligible_ready_count)"
+policy_ceiling = 8
+runtime_headroom_required = true
+fixed_worker_limit = false
+queue_when_capacity_zero = true
+
+[contracts.multi_agent_v2]
+surface = "features.multi_agent_v2"
+enabled = true
+total_session_limit = 9
+root_included = true
+max_children = 8
+
+[runtime.multi_agent_v2]
+surface = "features.multi_agent_v2"
+enabled = true
+total_session_limit = 9
+root_included = true
+max_children = 8
+
+[candidate]
+required = true
+manifest_version = 1
+algorithm = "sha256"
+manifest_field = "manifest_hash"
+candidate_field = "candidate_id"
+candidate_kinds = ["simple", "complex", "build"]
+sorted_entries = true
+secret_free = true
+stale_status = "drift"
+
+[correction]
+packet_version = 1
+required_fields = ["packet_id", "goal", "failure_class", "observed", "expected", "evidence", "correction", "authorization", "write_scope", "forbidden", "verification", "rollback"]
+failure_classes = ["implementation_defect", "verification_defect", "scope_gap", "environment_blocker", "transport_unknown"]
+max_attempts_per_failure = 3
+secret_free = true
+
+[validator]
+required = true
+command = "python -m trusted_codex validate --root ."
+exit_codes = { pass = 0, drift = 1, untrusted = 2 }
+checks = ["rules", "config", "candidate", "encoding", "secrets", "runtime_evidence"]
+static_only_supported = true
+
+[deploy]
+default_mode = "dry-run"
+apply_requires_validator_pass = true
+candidate_binding_required = true
+static_only_file_deploy_allowed = true
+target_profile = ".local"
+allow_authorized_absolute_targets = true
+absolute_target_requires_apply = true
+forbid_unauthorized_external_targets = true
+candidate_source = "project-local-only"
+atomic_write = true
+rollback_on_failure = true
+runtime_probe_creates_agents = false
+forbid_external_candidate_sources = true
+
+[encoding]
+text = "UTF-8"
+bom = false
+line_endings = "LF"

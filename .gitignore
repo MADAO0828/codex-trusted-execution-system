@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.local/*
+!.local/
+!.local/targets.example.toml
+.local/.trusted-codex-backup/
+.local/runtime-evidence*.json
+.local/*.secret
+inventory/*.generated.json
+*.egg-info/

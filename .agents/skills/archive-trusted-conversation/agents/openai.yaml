@@ -1,0 +1,7 @@
+interface:
+  display_name: "Archive Trusted Conversation"
+  short_description: "Archive redacted Codex task transcripts"
+  default_prompt: "Use $archive-trusted-conversation to archive a redacted, readable task transcript from an approved thread source."
+
+policy:
+  allow_implicit_invocation: false

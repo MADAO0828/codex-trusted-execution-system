@@ -1,0 +1,10 @@
+version = 1
+# The profile is read-only unless `deploy --apply` is explicitly supplied.
+target_root = ".local"
+
+[targets]
+# Relative targets must remain under .local.
+# "example.txt" = "example content"
+
+[runtime_probe]
+# evidence = "runtime-evidence.json"

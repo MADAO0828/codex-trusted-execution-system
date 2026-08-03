@@ -1,0 +1,18 @@
+[build-system]
+requires = []
+build-backend = "trusted_codex.build_backend"
+backend-path = ["src"]
+
+[project]
+name = "trusted-codex"
+version = "0.1.0"
+description = "Standard-library static trust validation and dry-run deployment for Codex projects"
+requires-python = ">=3.12"
+authors = [{name = "Codex project maintainers"}]
+dependencies = []
+
+[project.scripts]
+trusted-codex = "trusted_codex.cli:main"
+
+[tool.unittest]
+testpaths = ["tests"]

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trusted-codex inventory manifest",
+  "type": "object",
+  "required": ["root", "generated_at", "categories", "candidate_manifest"],
+  "properties": {
+    "root": {"type": "string", "description": "redacted project label or relative root"},
+    "generated_at": {"type": "string"},
+    "categories": {"type": "object"},
+    "candidate_manifest": {
+      "type": "object",
+      "required": ["version", "algorithm", "profile", "candidate_id", "candidate_kind", "integration_package_id", "entries", "manifest_hash"],
+      "properties": {
+        "version": {"const": 1},
+        "algorithm": {"const": "sha256"},
+        "profile": {"type": "string"},
+        "candidate_id": {"type": "string"},
+        "candidate_kind": {"enum": ["simple", "complex", "build"]},
+        "integration_package_id": {"type": "string"},
+        "entries": {"type": "array"},
+        "manifest_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}
